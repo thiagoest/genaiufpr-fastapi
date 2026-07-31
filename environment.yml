@@ -1,0 +1,8 @@
+name: clima-api
+channels:
+  - defaults
+dependencies:
+  - python=3.14
+  - fastapi
+  - requests
+prefix: /home/espinf/tsalves/miniconda3/envs/clima-api
