@@ -1,28 +1,37 @@
-import requests
-from fastapi import FastAPI
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from sentence_transformers import SentenceTransformer
 
-GEO_URL = "https://geocoding-api.open-meteo.com/v1/search"
-WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
-app = FastAPI()
-@app.get("/temperatura-cidade")
+# Inicializa o modelo de embeddings (será baixado na primeira vez que rodar)
+try:
+    model = SentenceTransformer('all-MiniLM-L6-v2')
+except Exception as e:
+    print(f"Erro ao carregar o modelo: {e}")
 
-def temperatura_cidade(nome_cidade: str):
-    geo_params = {
-    "name": nome_cidade,
-    "count": 1
+app = FastAPI(
+    title="API de Embeddings Vetoriais",
+    description="API que converte textos em representações matemáticas (vetores).",
+    version="1.0"
+)
+
+# Definimos a estrutura esperada para a requisição
+class TextoRequest(BaseModel):
+    texto: str
+
+@app.post("/vetorizar")
+def gerar_embedding(request: TextoRequest):
+    if not request.texto or len(request.texto.strip()) == 0:
+        raise HTTPException(status_code=400, detail="O texto não pode ser vazio.")
+    
+    # Gera o vetor
+    vetor = model.encode(request.texto)
+    
+    return {
+        "texto_original": request.texto,
+        "dimensoes": len(vetor),
+        "embedding": vetor.tolist() # Converte o array numpy para lista nativa do Python
     }
-    geo_response = requests.get(GEO_URL, params=geo_params)
-    geo_data = geo_response.json()
-    lat = geo_data["results"][0]["latitude"]
-    lon = geo_data["results"][0]["longitude"]
-    weather_params = {
-        "latitude": lat,
-        "longitude": lon,
-        "current_weather": True
-    }
-    weather_response = requests.get(WEATHER_URL, params=weather_params)
-    weather_data = weather_response.json()
-    return weather_data["current_weather"]["temperature"]
 
-print(temperatura_cidade("Curitiba"))
-
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)

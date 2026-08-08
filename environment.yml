@@ -1,8 +1,11 @@
-name: clima-api
+name: vec_api
 channels:
-  - defaults
+  - conda-forge
 dependencies:
   - python=3.14
   - fastapi
-  - requests
-prefix: /home/espinf/tsalves/miniconda3/envs/clima-api
+  - uvicorn
+  - pytorch
+  - sentence-transformers
+  - pip
+      

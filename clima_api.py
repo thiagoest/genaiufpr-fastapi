@@ -7,6 +7,7 @@ app = FastAPI()
 @app.get("/temperatura-cidade")
 
 def temperatura_cidade(nome_cidade: str):
+    # 1. Busca as coordenadas (latitude e longitude) da cidade
     geo_params = {
     "name": nome_cidade,
     "count": 1
@@ -15,6 +16,8 @@ def temperatura_cidade(nome_cidade: str):
     geo_data = geo_response.json()
     lat = geo_data["results"][0]["latitude"]
     lon = geo_data["results"][0]["longitude"]
+
+    # 2. Busca a temperatura atual usando as coordenadas
     weather_params = {
         "latitude": lat,
         "longitude": lon,
