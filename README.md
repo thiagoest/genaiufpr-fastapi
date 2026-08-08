@@ -2,7 +2,9 @@
 
 Uma API leve, robusta e eficiente desenvolvida em FastAPI e Sentence-Transformers para converter dados textuais em representações matemáticas densas ($v \in \mathbb{R}^d$), servindo como alicerce para aplicações de Inteligência Artificial Generativa e Buscas Semânticas (RAG).
 
-🛠️ Detalhes Técnicos da ImplementaçãoA aplicação foi estruturada focando em performance, simplicidade de deploy e baixo consumo de recursos computacionais:
+🛠️ Detalhes Técnicos da Implementação
+
+A aplicação foi estruturada focando em performance, simplicidade de deploy e baixo consumo de recursos computacionais:
 -  Framework Web: FastAPI, escolhido por sua alta performance assíncrona, validação automática de dados via Pydantic e geração nativa de documentação interativa (Swagger UI).
 
 - Motor de Embeddings: Biblioteca sentence-transformers, utilizando pré-treinamento otimizado para CPU.
