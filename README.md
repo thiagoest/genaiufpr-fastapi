@@ -7,11 +7,11 @@ Uma API leve, robusta e eficiente desenvolvida em FastAPI e Sentence-Transformer
 A aplicação foi estruturada focando em performance, simplicidade de deploy e baixo consumo de recursos computacionais:
 -  Framework Web: FastAPI, escolhido por sua alta performance assíncrona, validação automática de dados via Pydantic e geração nativa de documentação interativa (Swagger UI).
 
-- Motor de Embeddings: Biblioteca sentence-transformers, utilizando pré-treinamento otimizado para CPU.
+- Motor de Embeddings: Biblioteca ```sentence-transformers```, utilizando pré-treinamento otimizado para CPU.
 
-- Modelo Utilizado: all-MiniLM-L6-v2. É um modelo compacto, rápido e altamente eficiente, que mapeia sentenças para um espaço vetorial denso de $384$ dimensões, ideal para tarefas de similaridade semântica.
+- Modelo Utilizado: ```all-MiniLM-L6-v2```. É um modelo compacto, rápido e altamente eficiente, que mapeia sentenças para um espaço vetorial denso de $384$ dimensões, ideal para tarefas de similaridade semântica.
 
-- Servidor ASGI: Uvicorn para execução local e gerenciamento de recarregamento dinâmico (--reload).
+- Servidor ASGI: Uvicorn para execução local e gerenciamento de recarregamento dinâmico (```--reload```).
 
 ## 📡 Endpoints e Formato de Resposta
 POST /vetorizar
@@ -35,8 +35,8 @@ Exemplo de Resposta (Response Body):
   ]
 }
 ```
-## 🚀 Como Executar o Projeto Localmente
-Siga os passos abaixo para reproduzir o ambiente e rodar a API na sua máquina:
+## 🚀 Como Executar o Projeto
+#### Opção 1: Executando Localmente (Desenvolvimento)
 
 1. Clonar o Repositório
 ``` bash
@@ -52,10 +52,28 @@ conda activate api_vetorial
 ``` bash
 uvicorn app:app --reload
 ```
-4. Testar a API
-Abra o navegador e acesse a documentação interativa:
 
+#### Opção 2: Executando via Docker
+Se você possui o Docker instalado, todo o ambiente e as bibliotecas pesadas (PyTorch e modelos de IA) serão empacotados automaticamente dentro de um contêiner, sem alterar sua máquina local.
+
+1. Construir a Imagem Docker
+
+(Certifique-se de estar na pasta raiz do projeto onde está o ```Dockerfile```)
+
+``` bash 
+docker build -t api-vetorial
+```
+2. Rodar o Contêiner
+``` bash
+docker run -p 8000:8000 api-vetorial
+```
+
+
+## 🧪 Testando a API
+
+Independentemente da opção escolhida, abra o navegador e acesse a documentação interativa:
 👉 http://127.0.0.1:8000/docs
+
 
 - Clique na rota POST /vetorizar.
 
